@@ -189,8 +189,9 @@ void AudioStreamPlaybackPlaylist::_update_order() {
 	}
 
 	if (playlist->shuffle) {
-		for (int i = 0; i < playlist->stream_count; i++) {
-			int swap_with = Math::rand() % uint32_t(playlist->stream_count);
+		// Fisher-Yates shuffle
+		for (int i = playlist->stream_count - 1; i > 0; i--) {
+			int swap_with = Math::random(0, i);
 			SWAP(play_order[i], play_order[swap_with]);
 		}
 	}
